@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradise Sweets | Fresh Mithai & Farsan in Balewadi, Pune</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary: #7B1E26;      /* Royal Maroon */
+      --primary-dark: #581218;
+      --accent: #D49A2A;       /* Saffron Gold */
+      --accent-light: #F5E6C8;
+      --bg: #FDF8F0;           /* Warm Cream */
+      --card-bg: #FFFFFF;
+      --text: #2C1E1A;
+      --muted: #6B5650;
+      --whatsapp: #25D366;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--primary);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header / Navbar */
+    header {
+      background-color: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      letter-spacing: 0.5px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(
+          rgba(88, 18, 24, 0.78),
+          rgba(88, 18, 24, 0.85)
+        ),
+        url('https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1400&q=80')
+          center/cover no-repeat;
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: rgba(212, 154, 42, 0.25);
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-bottom: 16px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      color: #fff;
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: #f3e8e2;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: transform 0.2s, opacity 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-call {
+      background-color: var(--accent);
+      color: #2C1E1A;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .section-title .divider {
+      width: 60px;
+      height: 3px;
+      background-color: var(--accent);
+      margin: 0 auto 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(123, 30, 38, 0.08);
+      border: 1px solid #EFE4D4;
+      transition: transform 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .menu-card-body {
+      padding: 16px;
+      text-align: center;
+    }
+
+    .menu-card-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .menu-card-body p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Bulk & Festival Banner */
+    .bulk-section {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      margin: 0 20px 60px;
+      box-shadow: 0 8px 24px rgba(123, 30, 38, 0.2);
+    }
+
+    .bulk-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .bulk-section h2 {
+      color: var(--accent-light);
+      font-size: 1.85rem;
+      margin-bottom: 12px;
+    }
+
+    .bulk-section p {
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: #f3e8e2;
+      font-size: 0.95rem;
+    }
+
+    .bulk-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .bulk-tags span {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 154, 42, 0.5);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+    }
+
+    /* Contact & Map */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid #EFE4D4;
+      box-shadow: 0 4px 14px rgba(123, 30, 38, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .info-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .map-card {
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 280px;
+      border: 1px solid #EFE4D4;
+      box-shadow: 0 4px 14px rgba(123, 30, 38, 0.06);
+    }
+
+    .map-card iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      border: 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-dark);
+      color: #f3e8e2;
+      text-align: center;
+      padding: 24px 20px 80px;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+    }
+
+    /* Sticky Mobile Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+      z-index: 999;
+      padding: 10px 14px;
+      gap: 10px;
+    }
+
+    .mobile-bar .btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .mobile-bar {
+        display: flex;
+      }
+    }
+
+    @media (min-width: 769px) {
+      footer {
+        padding-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">Paradise <span>Sweets</span></div>
+      <nav class="nav-links">
+        <a href="#specialties">Sweets &amp; Farsan</a>
+        <a href="#bulk">Bulk Orders</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-badge">Balewadi Phata • Baner, Pune</div>
+    <h1>Fresh Traditional Sweets &amp; Farsan</h1>
+    <p>
+      Handcrafted daily with quality ingredients. Visit Paradise Sweets near Shri Datta Mandir for fresh mithai, crispy snacks, and festive gift boxes.
+    </p>
+    <div class="btn-group">
+      <a
+        href="https://wa.me/918956540876?text=Hi%20Paradise%20Sweets%2C%20I%20would%20like%20to%20place%20an%20order."
+        target="_blank"
+        class="btn btn-whatsapp"
+      >
+        💬 Order on WhatsApp
+      </a>
+      <a href="tel:+918956540876" class="btn btn-call">
+        📞 Call 089565 40876
+      </a>
+    </div>
+  </div>
+
+  <!-- Specialties / Menu -->
+  <section id="specialties">
+    <div class="section-title">
+      <h2>Our Popular Offerings</h2>
+      <div class="divider"></div>
+      <p>Freshly prepared every day for your celebrations and daily cravings.</p>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img
+          src="https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=600&q=80"
+          alt="Kaju Katli"
+        />
+        <div class="menu-card-body">
+          <h3>Kaju Katli &amp; Dry Fruit Sweets</h3>
+          <p>Rich cashew barfis and premium dry-fruit mithai ideal for gifting.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="https://images.unsplash.com/photo-1589119908995-c6838fa146e7?auto=format&fit=crop&w=600&q=80"
+          alt="Gulab Jamun"
+        />
+        <div class="menu-card-body">
+          <h3>Bengali &amp; Khoya Sweets</h3>
+          <p>Soft Gulab Jamun, Rasgulla, Pedha, and classic milk-based favorites.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="https://images.unsplash.com/photo-1605197161470-5d2a9a7e29a8?auto=format&fit=crop&w=600&q=80"
+          alt="Ladoo"
+        />
+        <div class="menu-card-body">
+          <h3>Festival Ladoos &amp; Modaks</h3>
+          <p>Freshly made Motichoor, Besan Ladoo, and seasonal festive specials.</p>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <img
+          src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80"
+          alt="Farsan and Snacks"
+        />
+        <div class="menu-card-body">
+          <h3>Fresh Farsan &amp; Namkeen</h3>
+          <p>Crispy samosas, chivda, sev, and savory tea-time snacks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bulk & Corporate Orders -->
+  <div class="bulk-wrapper" id="bulk">
+    <div class="bulk-section">
+      <h2>Bulk, Corporate &amp; Festival Orders</h2>
+      <p>
+        Planning a wedding, office celebration, or festival gifting in Baner or Balewadi? Get custom sweet boxes prepared fresh on time.
+      </p>
+      <div class="bulk-tags">
+        <span>Corporate Gift Boxes</span>
+        <span>Diwali &amp; Festive Hampers</span>
+        <span>Weddings &amp; Engagements</span>
+        <span>Birthday &amp; Puja Orders</span>
+      </div>
+      <a
+        href="https://wa.me/918956540876?text=Hi%20Paradise%20Sweets%2C%20I%20would%20like%20to%20inquire%20about%20a%20bulk%20%2F%20corporate%20sweet%20order."
+        target="_blank"
+        class="btn btn-whatsapp"
+      >
+        💬 Enquire for Bulk Orders
+      </a>
+    </div>
+  </div>
+
+  <!-- Visit Us / Map -->
+  <section id="visit">
+    <div class="section-title">
+      <h2>Visit Our Shop</h2>
+      <div class="divider"></div>
+      <p>Stop by for fresh sweets straight from the counter.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="info-card">
+        <div class="info-item">
+          <strong>📍 Address</strong>
+          <p>
+            Shop No. 131, near Shri Datta Mandir,<br />
+            Balewadi Phata, Baner,<br />
+            Pune, Maharashtra 411045
+          </p>
+        </div>
+
+        <div class="info-item">
+          <strong>🕒 Opening Hours</strong>
+          <p>Monday – Sunday: 8:00 AM – 10:30 PM</p>
+        </div>
+
+        <div class="info-item">
+          <strong>📞 Phone / WhatsApp</strong>
+          <p><a href="tel:+918956540876">089565 40876</a></p>
+        </div>
+
+        <div class="btn-group" style="justify-content: flex-start; margin-top: 6px;">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Paradise+Sweets+Balewadi+Phata+Baner+Pune"
+            target="_blank"
+            class="btn btn-call"
+          >
+            🗺️ Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="Paradise Sweets Location Map"
+          src="https://www.google.com/maps?q=Paradise+Sweets+Balewadi+Phata+Baner+Pune+411045&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Paradise Sweets, Balewadi Phata, Pune. All Rights Reserved.</p>
+    <p style="margin-top: 6px;">
+      Call us: <a href="tel:+918956540876">089565 40876</a> • Open Daily 8:00 AM – 10:30 PM
+    </p>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="mobile-bar">
+    <a href="tel:+918956540876" class="btn btn-call">📞 Call Now</a>
+    <a
+      href="https://wa.me/918956540876?text=Hi%20Paradise%20Sweets%2C%20I%20would%20like%20to%20place%20an%20order."
+      target="_blank"
+      class="btn btn-whatsapp"
+    >
+      💬 WhatsApp
+    </a>
+  </div>
+
+</body>
+</html>
